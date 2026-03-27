@@ -1,0 +1,12 @@
+Mistral-7B-Instruct-SimPO-local:
+  completions_kwargs:
+    batch_size: 900
+    max_new_tokens: 2048
+    model_kwargs:
+      dtype: bfloat16
+      enforce_eager: true
+    model_name: /projects/bcvd/ldasu/SimPO/outputs/mistral-7b-instruct-simpo-a100x8
+    temperature: 0.5
+  fn_completions: vllm_local_completions
+  pretty_name: Mistral-7B-Instruct-SimPO-local
+  prompt_template: templates/mistral_instruct.txt
