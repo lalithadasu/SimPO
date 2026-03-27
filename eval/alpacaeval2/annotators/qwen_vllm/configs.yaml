@@ -1,0 +1,21 @@
+# Qwen as local judge for AlpacaEval 2 (no API key required)
+# Uses vLLM for in-process inference - same pipeline as alpaca_eval_vllm_llama3_70b_fn
+# Scores are NOT directly comparable to GPT-4 Turbo; use for preliminary runs only.
+
+weighted_alpaca_eval_qwen_vllm:
+  prompt_template: "/u/ldasu/.conda/envs/alpaca_eval/lib/python3.10/site-packages/alpaca_eval/evaluators_configs/alpaca_eval_gpt4_fn/alpaca_eval_fn.txt"
+  fn_completions: "vllm_local_completions"
+  completions_kwargs:
+    # Use Qwen2.5-7B for 1 GPU (~16GB); use Qwen2.5-72B-Instruct for better quality (2-4 GPUs)
+    #model_name: "Qwen/Qwen2.5-7B-Instruct"
+    model_name: "Qwen/Qwen3.5-35B-A3B"
+    model_kwargs:
+      tokenizer_mode: "auto"
+      trust_remote_code: true
+      max_model_len: 4096
+      tensor_parallel_size: 2  # Increase t 2+ for 72B
+    max_new_tokens: 256
+    temperature: 0.0
+    top_p: 1.0
+    batch_size: 2
+  fn_completion_parser: "ranking_parser"
